@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>永坠 · AETERNFALL</title>
+  <meta name="description" content="《永坠》（AETERNFALL）— 原创异世界世界观设定集编纂中。" />
+  <meta name="theme-color" content="#070b13" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aeternfall.com/" />
+  <meta property="og:title" content="永坠 · AETERNFALL" />
+  <meta property="og:description" content="原创异世界世界观设定集编纂中 · Original World Bible Coming Soon" />
+  <meta property="og:image" content="https://aeternfall.com/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="永坠 · AETERNFALL" />
+  <meta name="twitter:description" content="原创异世界世界观设定集编纂中 · Original World Bible Coming Soon" />
+  <meta name="twitter:image" content="https://aeternfall.com/og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background-color: #050810;
+      color: #e8eef6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(20, 35, 58, 0.85) 0%, rgba(7, 11, 19, 0.96) 58%, #04070d 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+
+    /* Subtle monumental ambient geometry */
+    .ambient-ring {
+      position: fixed;
+      top: 44%;
+      left: 50%;
+      width: min(72vmin, 560px);
+      height: min(72vmin, 560px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(207, 169, 95, 0.06);
+      pointer-events: none;
+    }
+
+    .ambient-axis {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(207, 169, 95, 0.06) 28%,
+        rgba(207, 169, 95, 0.06) 72%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .top-spacer {
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 20px;
+      animation: fadeRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .emblem-wrap {
+      width: 136px;
+      height: 136px;
+      margin-bottom: 34px;
+      filter: drop-shadow(0 0 28px rgba(207, 169, 95, 0.12));
+    }
+
+    .emblem-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ink { fill: #EBF1F8; }
+    .gold { fill: #DFB968; }
+
+    .af-orbit,
+    .af-plunge {
+      transform-origin: 100px 96px;
+      transform-box: view-box;
+    }
+
+    .af-orbit {
+      animation: afSpin 14s linear infinite;
+    }
+
+    .af-plunge {
+      animation: afPlunge 3.8s ease-in-out infinite;
+    }
+
+    h1 {
+      font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+      font-size: clamp(28px, 4.4vw, 40px);
+      font-weight: 500;
+      letter-spacing: 0.62em;
+      padding-left: 0.62em;
+      color: #f1f5f9;
+      line-height: 1.25;
+    }
+
+    .en-title {
+      margin-top: 12px;
+      font-size: clamp(11px, 1.4vw, 13px);
+      font-weight: 500;
+      letter-spacing: 0.44em;
+      padding-left: 0.44em;
+      color: #cfa95f;
+    }
+
+    .divider {
+      width: 44px;
+      height: 1px;
+      margin: 28px auto 24px;
+      background: linear-gradient(90deg, transparent, rgba(207, 169, 95, 0.55), transparent);
+    }
+
+    .status-zh {
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: rgba(203, 213, 225, 0.78);
+    }
+
+    .status-en {
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      color: rgba(148, 163, 184, 0.56);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 20px 16px 26px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: rgba(148, 163, 184, 0.44);
+      text-align: center;
+    }
+
+    @keyframes afSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes afPlunge {
+      0%, 100% { transform: translate(0px, -2.5px); }
+      55% { transform: translate(0px, 3.5px); }
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .emblem-wrap {
+        width: 112px;
+        height: 112px;
+        margin-bottom: 26px;
+      }
+      .divider { margin: 22px auto 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .af-orbit, .af-plunge, main {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-ring" aria-hidden="true"></div>
+  <div class="ambient-axis" aria-hidden="true"></div>
+  <div class="top-spacer" aria-hidden="true"></div>
+
+  <main>
+    <div class="emblem-wrap" role="img" aria-label="永坠 AETERNFALL 官方主标">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <mask id="af-lance-mask">
+            <rect width="200" height="200" fill="#ffffff" />
+            <path d="M 100 12 L 91.8 72 L 100 192 L 108.2 72 Z" fill="#000000" stroke="#000000" stroke-width="10.4" stroke-linejoin="miter" />
+          </mask>
+        </defs>
+        <g mask="url(#af-lance-mask)">
+          <g class="af-orbit"><path class="ink" d="M 56.5 36.13 L 60.23 33.6 L 64.1 31.29 L 68.1 29.23 L 72.23 27.41 L 76.45 25.85 L 80.76 24.54 L 85.15 23.51 L 89.59 22.74 L 94.07 22.24 L 98.57 22.01 L 103.07 22.06 L 107.56 22.39 L 112.03 22.98 L 116.45 23.85 L 120.81 24.99 L 125.09 26.38 L 129.28 28.04 L 133.36 29.95 L 137.32 32.1 L 141.14 34.49 L 144.81 37.11 L 148.31 39.94 L 151.63 42.99 L 154.76 46.23 L 157.69 49.65 L 160.4 53.25 L 162.89 57.01 L 165.15 60.9 L 167.16 64.93 L 168.93 69.08 L 170.44 73.32 L 171.69 77.65 L 172.67 82.05 L 173.39 86.5 L 173.83 90.98 L 174 95.48 L 173.89 99.99 L 173.51 104.48 L 172.86 108.93 L 171.94 113.34 L 170.75 117.69 L 169.3 121.96 L 167.59 126.12 L 165.63 130.18 L 163.43 134.11 L 160.99 137.9 L 158.33 141.54 L 155.45 145 L 152.37 148.29 L 149.09 151.38 L 145.63 154.26 L 142 156.93 L 138.21 159.37 L 134.28 161.58 L 130.23 163.54 L 126.06 165.26 L 121.8 166.72 L 117.46 167.91 L 113.05 168.84 L 108.59 169.5 L 104.1 169.89 L 99.6 170 L 95.1 169.84 L 90.61 169.4 L 86.16 168.69 L 81.76 167.72 L 77.43 166.48 L 73.19 164.97 L 69.04 163.21 L 65.01 161.2 L 61.1 158.95 L 57.34 156.47 L 53.74 153.76 L 50.31 150.84 L 47.07 147.71 L 44.02 144.4 L 41.18 140.9 L 38.56 137.24 L 36.16 133.42 L 34 129.47 L 32.09 125.39 L 30.42 121.2 L 29.02 116.92 L 27.88 112.56 L 27 108.14 L 26.4 103.68 L 26.07 99.18 L 26.01 94.68 L 26.23 90.18 L 26.72 85.7 L 26.54 87.95 L 26.49 92.45 L 26.77 96.92 L 27.36 101.35 L 28.25 105.7 L 29.42 109.96 L 30.86 114.11 L 32.55 118.13 L 34.49 122.01 L 36.66 125.73 L 39.05 129.28 L 41.64 132.64 L 44.42 135.81 L 47.36 138.78 L 50.47 141.53 L 53.71 144.07 L 57.08 146.38 L 60.55 148.46 L 64.12 150.3 L 67.76 151.91 L 71.47 153.29 L 75.21 154.43 L 78.99 155.33 L 82.78 155.99 L 86.58 156.43 L 90.36 156.64 L 94.12 156.62 L 97.83 156.39 L 101.5 155.94 L 105.11 155.28 L 108.64 154.43 L 112.09 153.38 L 115.45 152.14 L 118.71 150.72 L 123.4 148.28 L 127.82 145.49 L 131.95 142.36 L 135.78 138.93 L 139.29 135.23 L 142.47 131.28 L 145.29 127.12 L 147.77 122.76 L 149.88 118.23 L 151.62 113.56 L 152.98 108.77 L 153.97 103.89 L 154.56 98.94 L 154.77 93.95 L 154.58 88.93 L 154 83.92 L 153.01 78.94 L 151.62 74.01 L 149.82 69.16 L 147.62 64.43 L 145.02 59.83 L 142.01 55.42 L 138.61 51.2 L 136.12 48.53 L 133.46 45.97 L 130.64 43.55 L 127.65 41.26 L 124.51 39.12 L 121.21 37.15 L 117.77 35.35 L 114.2 33.73 L 110.49 32.32 L 106.67 31.1 L 102.74 30.11 L 98.71 29.34 L 94.59 28.81 L 90.41 28.53 L 86.17 28.51 L 81.9 28.75 L 77.6 29.26 L 73.29 30.04 L 69.01 31.12 L 64.76 32.48 L 60.57 34.14 L 58.52 35.09 Z" /></g>
+        </g>
+        <g class="af-plunge">
+          <path class="gold" d="M 100 12 L 91.8 72 L 100 192 L 108.2 72 Z" />
+        </g>
+      </svg>
+    </div>
+
+    <h1>永坠</h1>
+    <p class="en-title">AETERNFALL</p>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="status-zh">原创异世界世界观设定集编纂中</p>
+    <p class="status-en">WORLD BIBLE &middot; COMING SOON</p>
+  </main>
+
+  <footer>&copy; 2027 AETERNFALL &middot; 永坠</footer>
+</body>
+</html>
